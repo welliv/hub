@@ -12,7 +12,14 @@ import {
   WalletMinimalIcon,
 } from "lucide-react";
 
-export type BackendType = "LND" | "LDK" | "PHOENIX" | "CASHU" | "CLN" | "BARK";
+export type BackendType =
+  | "LND"
+  | "LDK"
+  | "PHOENIX"
+  | "CASHU"
+  | "CLN"
+  | "BARK"
+  | "GREENLIGHT";
 
 export type Nip47RequestMethod =
   | "get_info"
@@ -31,7 +38,12 @@ export type Nip47RequestMethod =
   | "cancel_hold_invoice";
 
 export type BudgetRenewalType =
-  "daily" | "weekly" | "monthly" | "yearly" | "never" | "";
+  | "daily"
+  | "weekly"
+  | "monthly"
+  | "yearly"
+  | "never"
+  | "";
 
 export type Scope =
   | "pay_invoice" // also used for pay_keysend, multi_pay_invoice, multi_pay_keysend
@@ -510,7 +522,10 @@ export type SetupNodeInfo = Partial<{
 export type LSPType = "LSPS1" | "LSPS2";
 
 export type LSPChannelOfferPaymentMethod =
-  "card" | "wallet" | "prepaid" | "included";
+  | "card"
+  | "wallet"
+  | "prepaid"
+  | "included";
 
 export type LSPChannelOffer = {
   lspName: string;
