@@ -4,8 +4,9 @@ Alby Hub can use [Blockstream Greenlight](https://blockstream.com/lightning/gree
 as its Lightning backend (`LN_BACKEND_TYPE=GREENLIGHT`). The node runs in
 Blockstream's cloud; your Hub machine runs the VLS signer and holds the keys.
 
-**Status:** experimental. Prefer LDK for production wallets until a successful
-public-network pilot is documented.
+**Status:** experimental. A mainnet deployment is live and healthy (this
+instance, Alby Hub `dev` build); prefer LDK for production until the release
+build is validated and the public-network pilot is documented.
 
 ## Requirements
 
@@ -15,22 +16,25 @@ public-network pilot is documented.
 
 ## What works / what doesn't
 
-| Works (regtest verified) | Does not / unverified on hosted |
+| Works (regtest verified / live mainnet) | Does not / unverified on hosted |
 |---|---|
 | Pay / receive bolt11, keysend (regtest E2E) | Hold invoices (no plugins on hosted nodes) |
-| Channel open / close / peers | `sign_message` (blocked by Greenlight signer, GL#739) |
-| NWC apps, budgets, isolated wallets | Oblivious send (not shipped upstream) |
-| Hub backup / restore (authenticated AES-GCM `.bkp`, legacy import) | Hosted pay/receive/JIT (see blockers root-cause) |
-| Migrate-out to self-hosted CLN (`scripts/greenlight/migrate-out.sh`, channels force-closed) | `glcli scheduler export` (keeps channels; not testable on gl-testserver, untested) |
-| One custom node command: `resolve-payment` | Paying BOLT12 offers (offer *creation* verified) |
-| | Reset local gossip router |
+| Hosted pay / receive / JIT (live mainnet: JIT receipt + online LSP channels; earlier testnet3 hosted pay failure observed 2026-10) | `sign_message` (blocked by Greenlight signer, GL#739) |
+| Channel open / close / peers | Oblivious send (not shipped upstream) |
+| NWC apps, budgets, isolated wallets | `glcli scheduler export` (keeps channels; not testable on gl-testserver, untested) |
+| Hub backup / restore (authenticated AES-GCM `.bkp`, legacy import) | Paying BOLT12 offers (offer *creation* verified) |
+| Migrate-out to self-hosted CLN (`scripts/greenlight/migrate-out.sh`, channels force-closed) | Reset local gossip router |
+| One custom node command: `resolve-payment` | |
 
 ### Network notes (docs disagree — be careful)
 
 - **gl-cli README / CLI help:** supported networks are `bitcoin` and `signet`; "we do not support `testnet` at the moment."
 - **Official docs Register page:** "chose between the following networks: `testnet` `bitcoin`."
 - **Root greenlight README (stale):** lists `bitcoin`, `testnet`, `regtest` and says signet is planned.
-- In practice (2026-10): **testnet3** register/getinfo/invoice work with a developer cert; **hosted pay** currently fails (`no response from lightningd`). **Signet** register/schedule return a URI but node connect gets TLS alert **225** (SchedulerError).
+
+Historical 2026-10 notes: **testnet3** register/getinfo/invoice work with a developer cert; **hosted pay** failed (`no response from lightningd`). **Signet** register/schedule return a URI but node connect gets TLS alert **225** (SchedulerError). These are superseded for the live instance by the check below.
+
+**Live check 2026-12-10:** `/api/info` reports `backendType=GREENLIGHT`, `network=bitcoin`, `setupCompleted=true`, `running=true`, `unlocked=true`; `/api/node/status` reports `isReady=true`, `healthy=true`, `node_connected=true`, `signer.running=true`; `/channels` shows two online private LSP channels and a 4,144 sats balance; `/wallet` shows a `Greenlight JIT test` +25,000 sats receipt. The live build reports `dev`/empty version, not `v1.24.8+gl-ef7cd8f2`; the release build remains the build for the historical test list.
 
 ## Stuck or frozen node
 

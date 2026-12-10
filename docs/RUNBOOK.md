@@ -4,6 +4,13 @@ Applies to the Greenlight backend (`lnclient/greenlight`). The node runs on
 Blockstream infrastructure; your device holds the VLS signer keys. The hub
 process supervises the signer and connects to the node over gRPC.
 
+> Live check 2026-12-10: the production/dev instance reports `/api/node/status`
+> `isReady=true`, `healthy=true`, `node_connected=true`, `signer.running=true`;
+> `/api/info` reports `backendType=GREENLIGHT`, `network=bitcoin`,
+> `setupCompleted=true`, `running=true`, `unlocked=true`. The live build reports
+> `dev`/empty version; the release build named in the proposal is
+> `v1.24.8+gl-ef7cd8f2`.
+
 ## Failure modes
 
 ### 0. Signer outage (local, automatic recovery)
