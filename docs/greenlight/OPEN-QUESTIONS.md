@@ -53,8 +53,20 @@ This PR is a **coordination vehicle** for the remaining questions before the fou
 4. **Signer lifecycle**: We supervise `glcli signer run` as a Hub-managed process (15s health check, SIGTERM→SIGKILL, orphan reaping, atomic pid-file). Is that the expected integration model?
 5. **glcli distribution**: Can we get an official binary distribution channel with reproducible SHA-256 per release? The Hub pins the hash.
 6. **Node domain suffix**: Code and docs conflict (`gl1<id>.nodes.gl.blckstrm.com` vs `gl1<id>.gl.blckstrm.com`). Which is correct?
-7. **`scheduler export`**: Is it safe to test/document as an exit path with channels open?
-8. **Maintenance/SLA**: Who maintains the backend long-term? What support SLA applies to hosted nodes (frozen node response, cert rotation)?
+7. **Maintenance/SLA**: Who maintains the backend long-term? What support SLA applies to hosted nodes (frozen node response, cert rotation)?
+
+### Look ahead — Greenlight full-node export
+
+**For @cdecker:** Can we offer a one-step, no-force-close move from Greenlight to self-hosted CLN using `scheduler export`?
+
+- Does the export contain the full CLN database, not only the signer backup?
+- Is it supported for Alby Hub-managed nodes and `gl-cli` 0.1.3?
+- What CLN and PostgreSQL versions, and what restore steps, are required?
+- Is a consistent snapshot possible without permanently disabling the Greenlight node, or is export migration-only?
+- How should pending HTLCs, interrupted exports, and decryption with the seed be handled?
+- Can it be tested on signet/testnet before mainnet?
+
+**Important:** export is one-way and disables the hosted node. It is a migration feature, not a routine backup.
 
 ### Joint suggestions
 
